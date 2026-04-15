@@ -1,0 +1,138 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f7fb;
+  color: #1f2937;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.hero {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #ffffff;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.hero-content h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+
+.hero-content p {
+  margin: 1rem auto 0;
+  max-width: 600px;
+  font-size: 1.1rem;
+}
+
+.container {
+  display: grid;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: -3rem auto 2rem;
+  padding: 0 1rem;
+}
+
+.booking-form,
+.available-slots {
+  background: #ffffff;
+  border-radius: 1rem;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.booking-form h2,
+.available-slots h2 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.75rem;
+  font-size: 1rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  margin-top: 1.5rem;
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 0.9rem;
+  background-color: #2563eb;
+  color: #ffffff;
+  font-size: 1.05rem;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #1d4ed8;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+thead th {
+  text-align: left;
+  padding: 1rem;
+  background: #eef2ff;
+}
+
+tbody tr {
+  border-bottom: 1px solid #e5e7eb;
+}
+
+tbody td {
+  padding: 1rem;
+}
+
+.confirmation {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: #d1fae5;
+  color: #065f46;
+  display: none;
+}
+
+.confirmation.visible {
+  display: block;
+}
+
+.footer {
+  text-align: center;
+  padding: 1.5rem 1rem 2rem;
+  color: #475569;
+}
+
+@media (min-width: 900px) {
+  .container {
+    grid-template-columns: 1.6fr 1fr;
+  }
+}
