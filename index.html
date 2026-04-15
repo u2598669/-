@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز مواعيد</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-content">
+      <h1>نظام حجز المواعيد</h1>
+      <p>احجز موعدك بسهولة و بسرعة عبر هذا النموذج.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="booking-form">
+      <h2>نموذج الحجز</h2>
+      <form id="appointment-form">
+        <label for="name">الاسم الكامل</label>
+        <input type="text" id="name" name="name" placeholder="أدخل اسمك" required />
+
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" name="email" placeholder="example@mail.com" required />
+
+        <label for="phone">رقم الهاتف</label>
+        <input type="tel" id="phone" name="phone" placeholder="05xxxxxxxx" required />
+
+        <label for="date">تاريخ الموعد</label>
+        <input type="date" id="date" name="date" required />
+
+        <label for="time">وقت الموعد</label>
+        <select id="time" name="time" required>
+          <option value="">اختر الوقت</option>
+          <option>09:00</option>
+          <option>10:00</option>
+          <option>11:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>15:00</option>
+          <option>16:00</option>
+        </select>
+
+        <label for="notes">ملاحظات</label>
+        <textarea id="notes" name="notes" rows="4" placeholder="اكتب أي ملاحظات إضافية"></textarea>
+
+        <button type="submit">إرسال الحجز</button>
+      </form>
+      <div id="confirmation" class="confirmation"></div>
+    </section>
+
+    <section class="available-slots">
+      <h2>المواعيد المتاحة</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>اليوم</th>
+            <th>التاريخ</th>
+            <th>الوقت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>الاثنين</td>
+            <td>2026-04-21</td>
+            <td>09:00 - 10:00</td>
+          </tr>
+          <tr>
+            <td>الثلاثاء</td>
+            <td>2026-04-22</td>
+            <td>11:00 - 12:00</td>
+          </tr>
+          <tr>
+            <td>الأربعاء</td>
+            <td>2026-04-23</td>
+            <td>14:00 - 15:00</td>
+          </tr>
+          <tr>
+            <td>الخميس</td>
+            <td>2026-04-24</td>
+            <td>15:00 - 16:00</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 حجز المواعيد. جميع الحقوق محفوضه لدي المهندس محمد الحسني</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('appointment-form');
+    const confirmation = document.getElementById('confirmation');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+
+      confirmation.textContent = `تم استلام طلبك يا ${name}. تم حجز الموعد بتاريخ ${date} في الساعة ${time}.`;
+      confirmation.classList.add('visible');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
